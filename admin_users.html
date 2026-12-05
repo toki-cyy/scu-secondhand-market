@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户数据｜校园二手集市 管理后台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="top">
+        <div class="wrap">
+            <div class="logo">管理<b>后台</b></div>
+            <div class="nav">
+                <a href="index.html">返回首页</a>
+                <a href="admin.html">待审核商品</a>
+                <a href="admin_tag.html">AI标签库维护</a>
+                <a href="admin_stat.html">平台数据统计</a>
+                <a class="now" href="admin_users.html">用户数据</a>
+                <a href="data-viewer.html">后端数据总览</a>
+                <a href="login.html">退出登录</a>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="ph">
+            <h2>平台用户数据</h2>
+            <span>统一用户表 · 学生 / 管理员自动识别 · 每 5 秒自动刷新</span>
+            <div class="clear"></div>
+        </div>
+
+        <div class="tools">
+            <input class="u-key" type="text" placeholder="按学号 / 姓名 / 校区查询">
+            <button class="btn small u-search">查询</button>
+            <span class="a-tip">账号总数 <b class="u-count">0</b> 个</span>
+            <div class="clear"></div>
+        </div>
+
+        <table class="table user-table">
+            <tr>
+                <th>学号</th>
+                <th>姓名</th>
+                <th>角色</th>
+                <th>校区</th>
+                <th>邮箱</th>
+                <th>手机号</th>
+                <th>创建时间</th>
+            </tr>
+        </table>
+
+        <div class="notice">
+            账号数据来自同一个 `users` 表。支持通过离线 JSON 或配置的 HTTPS 第三方用户接口导入；导入账号默认角色为学生，管理员权限只能由服务端配置。
+        </div>
+    </div>
+
+    <div class="foot">
+        <div class="wrap">
+            <div class="f-left">
+                <h5>校园二手集市 · 管理后台</h5>
+                <p>用户联系方式仅用于账号验证与密码找回，请勿对外公开。</p>
+            </div>
+            <div class="f-right">
+                后台操作日志 ｜ 违规举报处理<br>
+                © 2026 校园二手集市 · 学生实训项目
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/admin_users.js"></script>
+</body>
+
+</html>

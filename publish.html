@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发布闲置｜校园二手集市</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="top">
+        <div class="wrap">
+            <div class="logo">校园二手<b>集市</b></div>
+            <div class="nav">
+                <a href="index.html">首页</a>
+                <a class="now" href="publish.html">发布闲置</a>
+                <a href="want.html">求购大厅</a>
+                <a href="chat.html">私信消息</a>
+                <a href="admin.html">管理后台</a>
+                <a class="enter" href="login.html">登录 / 注册</a>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="ph">
+            <h2>发布二手闲置</h2>
+            <span>今日已发布 <b class="pub-count">0</b> 件 · AI 语义匹配已启用</span>
+            <div class="clear"></div>
+        </div>
+
+        <div class="field gap">
+            <label>物品名称<em>*</em></label>
+            <div class="suggest-wrap">
+                <input class="p-name" type="text" autocomplete="off" placeholder="例：数据结构教材 第3版">
+                <div class="suggest" hidden></div>
+            </div>
+            <div class="fhint" data-for="name"></div>
+        </div>
+        <div class="field">
+            <label>物品分类<em>*</em></label>
+            <select class="p-cate">
+                <option>教材书籍</option>
+                <option>数码电子</option>
+                <option>宿舍生活</option>
+                <option>运动器材</option>
+                <option>乐器音响</option>
+                <option>服饰箱包</option>
+            </select>
+        </div>
+        <div class="clear"></div>
+
+        <div class="field gap">
+            <label>期望售价（元）<em>*</em></label>
+            <input class="p-price" type="number" min="0" step="0.01" placeholder="同类商品均价 46 元">
+            <div class="fhint" data-for="price"></div>
+        </div>
+        <div class="field">
+            <label>购入原价（元）</label>
+            <input class="p-old" type="number" min="0" step="0.01" placeholder="填写原价可让买家更快下单">
+            <div class="fhint" data-for="oldPrice"></div>
+        </div>
+        <div class="clear"></div>
+
+        <div class="field gap">
+            <label>物品成色<em>*</em></label>
+            <select class="p-cond">
+                <option>全新未拆封</option>
+                <option>九成新</option>
+                <option selected>八成新</option>
+                <option>七成新</option>
+                <option>有使用痕迹</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>校区<em>*</em></label>
+            <select class="p-campus" id="p-campus">
+                <option value="江安">江安校区</option>
+                <option value="望江">望江校区</option>
+                <option value="华西">华西校区</option>
+                <option value="眉山">眉山校区</option>
+            </select>
+        </div>
+        <div class="clear"></div>
+
+        <div class="field wide">
+            <label>自定义交易地点<em>*</em></label>
+            <input class="p-location" type="text" maxlength="80"
+                placeholder="例：江安校区图书馆北门、青春广场、望江体育馆东门">
+            <div class="fhint" data-for="location"></div>
+            <div class="tips">校区固定为江安、望江、华西、眉山；具体碰面位置可自由填写，建议选择校内公共区域。</div>
+        </div>
+        <div class="clear"></div>
+
+        <div class="field gap">
+            <label>交易截止时间</label>
+            <input class="p-deadline" type="datetime-local">
+            <div class="fhint" data-for="deadline"></div>
+            <div class="tips">HTML5 日期控件，浏览器自带日历；留空表示长期有效。</div>
+        </div>
+        <div class="field">
+            <label>商品图片</label>
+            <div class="media-box">
+                <label class="media-drop">
+                    <input class="p-img-file" type="file" accept="image/*" hidden>
+                    <img class="p-preview" alt="" hidden>
+                    <span class="media-hint">点击选择图片<br>自动压缩后上传</span>
+                </label>
+                <button type="button" class="btn mini p-img-clear" hidden>清除图片</button>
+            </div>
+            <input class="p-img" type="hidden" value="">
+            <div class="fhint" data-for="image"></div>
+        </div>
+        <div class="clear"></div>
+
+        <div class="field wide">
+            <label>物品描述</label>
+            <textarea class="p-desc" placeholder="说明使用时长、配件是否齐全、有无笔记或磕碰，越具体越好卖"></textarea>
+            <div class="ai-row">
+                <button type="button" class="btn mini p-ai">✦ AI 帮我写描述</button>
+                <button type="button" class="btn gray mini p-analyze" data-act="analyze">✦ 智能识标签</button>
+                <span class="ai-state">写完描述会自动分析，也可手动跑一次</span>
+            </div>
+            <div class="aa-box" hidden>
+                <div class="aa-head">
+                    <b>✦ AI 读懂了这段描述</b>
+                    <span class="aa-source"></span>
+                </div>
+                <p class="aa-summary"></p>
+                <div class="aa-chips"></div>
+                <div class="aa-match"></div>
+            </div>
+            <div class="tips">AI 会读你写的描述，自动提炼标签，并直接和在售商品做语义匹配（和求购大厅用的是同一套相似度服务）。</div>
+        </div>
+        <div class="clear"></div>
+
+        <div class="field wide">
+            <label>物品标签 / 关键描述<em>*</em></label>
+            <input class="p-tag" type="text" placeholder="例：教材,数据结构,计算机,少量笔记">
+            <div class="fhint" data-for="tag"></div>
+            <div class="tips">后端会结合名称、描述与标签调用语义相似度服务，标签仍作为辅助字段保留。</div>
+        </div>
+        <div class="clear"></div>
+
+        <div class="field gap">
+            <label>联系方式</label>
+            <input class="p-phone" type="text" placeholder="微信 / 手机号 / 站内私信，默认为站内私信">
+        </div>
+        <div class="field">
+            <label>填写进度</label>
+            <div class="progress-box">
+                <div class="progress"><i class="p-bar"></i></div>
+                <span class="p-progress">还差 5 项必填</span>
+            </div>
+        </div>
+        <div class="clear"></div>
+
+        <div class="submit-row">
+            <button type="button" class="btn p-submit" data-act="publish">提交发布</button>
+            <button type="button" class="btn gray p-draft" data-act="draft">存为草稿</button>
+            <p class="p-msg" role="status" hidden></p>
+        </div>
+
+        <div class="notice">
+            <b>发布小提示：</b>① 售价建议参考平台同类商品均价；② 图片请自行拍摄，勿用他人图片；③ 收录教材、数码、宿舍用品等 6 大类目；④ 违规商品（药品、代写、账号等）一律驳回并记录；⑤ 提交后数据和匹配结果均写入后端数据库，关闭页面不会丢失。
+        </div>
+    </div>
+
+    <div class="foot">
+        <div class="wrap">
+            <div class="f-left">
+                <h5>校园二手集市</h5>
+                <p>校园闲置流转平台：发布 → 审核 → AI 语义匹配 → 当面交易，全程零佣金。</p>
+            </div>
+            <div class="f-right">
+                关于我们 ｜ 交易规则 ｜ 意见反馈<br>
+                © 2026 校园二手集市 · 学生实训项目
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/publish.js"></script>
+</body>
+
+</html>

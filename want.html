@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>求购大厅｜校园二手集市</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="top">
+        <div class="wrap">
+            <div class="logo">校园二手<b>集市</b></div>
+            <div class="nav">
+                <a href="index.html">首页</a>
+                <a href="publish.html">发布闲置</a>
+                <a class="now" href="want.html">求购大厅</a>
+                <a href="chat.html">私信消息</a>
+                <a href="admin.html">管理后台</a>
+                <a class="enter" href="login.html">登录 / 注册</a>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="ph">
+            <h2>提交求购需求</h2>
+            <span>当前 <b class="want-count">0</b> 条求购 · AI 语义匹配</span>
+            <div class="clear"></div>
+        </div>
+
+        <!-- 服务端 303 跳回来时带的提示：?posted=1 或 ?formError=... -->
+        <div class="form-msg" hidden></div>
+
+        <!--
+            这是一个「纯 HTML 表单」：
+            method="post"  action="/api/wants/form"
+            浏览器自己拼 HTTP 报文（application/x-www-form-urlencoded），
+            提交给 127.0.0.1:3000 的后端，服务端写完库再 303 跳回本页。
+            JS 只负责增强（联想、即时校验），把 JS 关掉表单照样能提交。
+        -->
+        <form class="want-form" method="post" action="/api/wants/form" novalidate>
+            <div class="field gap">
+                <label for="want-name">想要购买<em>*</em></label>
+                <div class="suggest-wrap">
+                    <input class="w-name" id="want-name" name="name" type="text" autocomplete="off"
+                        placeholder="例：概率论与数理统计 教材">
+                    <div class="suggest" hidden></div>
+                </div>
+                <div class="fhint"></div>
+            </div>
+            <div class="field">
+                <label for="want-cate">分类</label>
+                <select class="w-cate" id="want-cate" name="cate">
+                    <option>教材书籍</option>
+                    <option>数码电子</option>
+                    <option>宿舍生活</option>
+                    <option>运动器材</option>
+                    <option>乐器音响</option>
+                    <option>服饰箱包</option>
+                </select>
+            </div>
+            <div class="clear"></div>
+
+            <div class="field gap">
+                <label for="want-budget">心理最高预算（元）<em>*</em></label>
+                <input class="w-budget" id="want-budget" name="budget" type="number" min="1" step="1"
+                    placeholder="例：30">
+                <div class="fhint"></div>
+            </div>
+            <div class="field">
+                <label for="want-time">期望成交时间</label>
+                <select class="w-time" id="want-time" name="expectedTime">
+                    <option>本周内</option>
+                    <option>半个月内</option>
+                    <option>一个月内</option>
+                    <option>不着急，慢慢等</option>
+                </select>
+            </div>
+            <div class="clear"></div>
+
+            <div class="field wide">
+                <label for="want-tag">求购描述 / 标签<em>*</em></label>
+                <input class="w-tag" id="want-tag" name="tag" type="text" autocomplete="off"
+                    placeholder="例：教材,概率论与数理统计,同济版,少量笔记">
+                <div class="fhint"></div>
+                <div class="tips">AI 会理解名称、描述和标签的语义，不再只依赖人工标签重合度。</div>
+            </div>
+            <div class="clear"></div>
+
+            <div class="field wide">
+                <label for="want-remark">补充说明</label>
+                <textarea class="w-remark" id="want-remark" name="description"
+                    placeholder="对版本、成色、是否带笔记的要求"></textarea>
+            </div>
+            <div class="clear"></div>
+
+            <div class="submit-row">
+                <button class="btn w-save" type="submit">保存求购</button>
+                <button class="btn gray w-go" type="button">先去逛逛</button>
+            </div>
+            <p class="form-flow">
+                提交动作由浏览器原生完成：<code>FORM</code> → <code>POST /api/wants/form</code> →
+                3000 端口后端 → SQLite → <code>303</code> 跳回本页。
+            </p>
+        </form>
+    </div>
+
+    <div class="tit">
+        <h2><i></i>求购大厅</h2>
+        <a class="more" href="want.html">共 11 条需求</a>
+        <div class="clear"></div>
+    </div>
+
+    <div class="panel">
+        <table class="table want-table">
+            <tr>
+                <th>求购物品</th>
+                <th>心理预算</th>
+                <th>匹配标签</th>
+                <th>发布同学</th>
+                <th>期望时间</th>
+                <th>匹配状态</th>
+                <th>操作</th>
+            </tr>
+            <tr>
+                <td>概率论与数理统计 教材</td>
+                <td>¥20</td>
+                <td><span class="tags">教材</span><span class="tags">数学</span></td>
+                <td>王同学 · 大三</td>
+                <td>本周内</td>
+                <td class="state-on">已匹配 4 件</td>
+                <td><button class="btn mini go" onclick="location.href='chat.html'">联系卖家</button></td>
+            </tr>
+            <tr>
+                <td>24寸 显示器（可二手）</td>
+                <td>¥350</td>
+                <td><span class="tags">显示器</span><span class="tags">数码</span></td>
+                <td>谭同学 · 大二</td>
+                <td>半个月内</td>
+                <td class="state-on">已匹配 2 件</td>
+                <td><button class="btn mini go" onclick="location.href='chat.html'">联系卖家</button></td>
+            </tr>
+            <tr>
+                <td>宿舍用小台灯 护眼款</td>
+                <td>¥30</td>
+                <td><span class="tags">台灯</span><span class="tags">宿舍</span></td>
+                <td>刘同学 · 大一</td>
+                <td>本周内</td>
+                <td class="state-on">已匹配 3 件</td>
+                <td><button class="btn mini go" onclick="location.href='chat.html'">联系卖家</button></td>
+            </tr>
+            <tr>
+                <td>蓝牙耳机 半入耳式</td>
+                <td>¥150</td>
+                <td><span class="tags">耳机</span><span class="tags">数码</span></td>
+                <td>周同学 · 大三</td>
+                <td>一个月内</td>
+                <td>匹配中</td>
+                <td><button class="btn mini" onclick="location.href='chat.html'">催一下</button></td>
+            </tr>
+            <tr>
+                <td>26寸 山地自行车 代步</td>
+                <td>¥600</td>
+                <td><span class="tags">自行车</span><span class="tags">运动</span></td>
+                <td>赵同学 · 大四</td>
+                <td>本周内</td>
+                <td class="state-on">已匹配 1 件</td>
+                <td><button class="btn mini go" onclick="location.href='chat.html'">联系卖家</button></td>
+            </tr>
+            <tr>
+                <td>民谣吉他 初学者 41寸</td>
+                <td>¥200</td>
+                <td><span class="tags">吉他</span><span class="tags">乐器</span></td>
+                <td>郑同学 · 大一</td>
+                <td>半个月内</td>
+                <td>匹配中</td>
+                <td><button class="btn mini" onclick="location.href='chat.html'">催一下</button></td>
+            </tr>
+            <tr>
+                <td>白色帆布鞋 39码</td>
+                <td>¥50</td>
+                <td><span class="tags">鞋</span><span class="tags">箱包</span></td>
+                <td>卢同学 · 大二</td>
+                <td>一周内</td>
+                <td class="state-on">已成交</td>
+                <td><button class="btn mini" onclick="alert('该需求已完成交易')">已完成</button></td>
+            </tr>
+            <tr>
+                <td>机械键盘 87键 白色</td>
+                <td>¥120</td>
+                <td><span class="tags">键盘</span><span class="tags">数码</span></td>
+                <td>吴同学 · 大三</td>
+                <td>本周内</td>
+                <td class="state-on">已匹配 2 件</td>
+                <td><button class="btn mini go" onclick="location.href='chat.html'">联系卖家</button></td>
+            </tr>
+            <tr>
+                <td>1.5L 电热水壶</td>
+                <td>¥25</td>
+                <td><span class="tags">水壶</span><span class="tags">宿舍</span></td>
+                <td>邓同学 · 大一</td>
+                <td>一个月内</td>
+                <td>匹配中</td>
+                <td><button class="btn mini" onclick="location.href='chat.html'">催一下</button></td>
+            </tr>
+            <tr>
+                <td>20寸 登机行李箱 白色</td>
+                <td>¥150</td>
+                <td><span class="tags">箱包</span><span class="tags">出行</span></td>
+                <td>苏同学 · 大四</td>
+                <td>半个月内</td>
+                <td class="state-on">已匹配 1 件</td>
+                <td><button class="btn mini go" onclick="location.href='chat.html'">联系卖家</button></td>
+            </tr>
+            <tr>
+                <td>大学英语四级 真题册</td>
+                <td>¥15</td>
+                <td><span class="tags">教材</span><span class="tags">英语</span></td>
+                <td>何同学 · 大二</td>
+                <td>本周内</td>
+                <td class="state-on">已匹配 5 件</td>
+                <td><button class="btn mini go" onclick="location.href='chat.html'">联系卖家</button></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="foot">
+        <div class="wrap">
+            <div class="f-left">
+                <h5>校园二手集市</h5>
+                <p>求购需求与在售商品双向匹配：文本语义相似度为主，分类与预算作为辅助因子。</p>
+            </div>
+            <div class="f-right">
+                关于我们 ｜ 交易规则 ｜ 意见反馈<br>
+                © 2026 校园二手集市 · 学生实训项目
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/want.js"></script>
+</body>
+
+</html>
+
+

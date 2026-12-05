@@ -1,0 +1,17 @@
+{
+  "name": "scu-secondhand-market",
+  "version": "1.0.0",
+  "private": true,
+  "description": "四川大学校园二手集市，含 SQLite 持久化后端与 AI 语义匹配",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.js",
+    "import-users": "node scripts/import-users.js",
+    "export-seed": "node scripts/export-seed.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

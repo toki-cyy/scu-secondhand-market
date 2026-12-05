@@ -1,0 +1,35 @@
+# 让 Render 免费实例保持唤醒
+#
+# 背景：Render 免费层的 Web Service 连续 15 分钟没有请求就会休眠，
+#      再有人访问要冷启动 30~60 秒 —— 简历上的链接点开先转一分钟，观感很差。
+# 做法：GitHub Actions 定时 curl 一次 /api/health，把它"焐热"。
+#
+# 用之前只要做一处（不用改这个文件）：
+#   仓库 Settings → Secrets and variables → Actions → Variables → New repository variable
+#   名字填 DEMO_URL，值填部署成功后的地址（如 https://scu-secondhand-market.onrender.com）
+#   没填的话会退回下面这个默认地址。
+#
+# 注意：
+#   - GitHub 定时任务最小间隔 5 分钟，这里用 10 分钟（Render 是 15 分钟休眠，留足余量）
+#   - 仓库连续 60 天没有任何提交，GitHub 会自动停用定时任务，记得偶尔提交一次
+#   - Render 免费层每月 750 实例小时，单实例 24/7 约 730 小时，刚好在额度内
+name: keep-render-awake
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping health endpoint
+        env:
+          HEALTH_URL: ${{ vars.DEMO_URL || 'https://scu-secondhand-market.onrender.com' }}/api/health
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 90 "$HEALTH_URL" || true)
+          echo "GET $HEALTH_URL -> $code"
+          if [ "$code" != "200" ]; then
+            echo "实例可能正在冷启动，这次先不算失败（下次继续）"
+          fi

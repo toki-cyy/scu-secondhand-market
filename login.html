@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录｜校园二手集市</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="top">
+        <div class="wrap">
+            <div class="logo">校园二手<b>集市</b></div>
+            <div class="nav">
+                <a href="index.html">首页</a>
+                <a href="publish.html">发布闲置</a>
+                <a href="want.html">求购大厅</a>
+                <a href="chat.html">私信消息</a>
+                <a href="admin.html">管理后台</a>
+                <a class="now enter" href="login.html">登录 / 注册</a>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="login">
+        <div class="pic"><img src="images/banner1.jpg" alt="校园图书馆"></div>
+        <div class="form">
+            <div class="login-kicker"><img src="images/scu-logo-emblem-transparent.png" alt="四川大学校徽"> SCU CAMPUS MARKET</div>
+            <h2>校园账号登录</h2>
+            <p class="lg-helper">学生和管理员使用统一入口，系统登录后自动识别身份。</p>
+
+
+            <label>学号</label>
+            <input class="lg-id" type="text" inputmode="numeric" maxlength="13" autocomplete="username"
+                placeholder="请输入 13 位学号，例如：2026141500001">
+            <div class="field-hint">四川大学统一学号：13 位数字</div>
+            <div class="lg-name-field hidden">
+                <label>姓名 / 昵称</label>
+                <input class="lg-name" type="text" maxlength="30" placeholder="用于商品展示与站内交流">
+            </div>
+            <div class="lg-campus-field hidden">
+                <label>所在校区</label>
+                <select class="lg-campus">
+                    <option>江安</option>
+                    <option>望江</option>
+                    <option>华西</option>
+                    <option>眉山</option>
+                </select>
+            </div>
+            <div class="lg-recovery-fields hidden">
+                <label>找回密码邮箱</label>
+                <input class="lg-email" type="email" maxlength="120" placeholder="例：2026131400101@stu.scu.edu.cn">
+                <label>找回密码手机号</label>
+                <input class="lg-phone" type="tel" maxlength="11" inputmode="numeric" placeholder="例：13800000012">
+                <div class="field-hint">邮箱和手机号至少填写一项，用于验证码找回密码。</div>
+            </div>
+            <label>密码</label>
+            <input class="lg-pass" type="password" maxlength="72" autocomplete="current-password"
+                placeholder="请输入密码">
+
+            <div class="lg-error" role="alert"></div>
+            <button type="button" class="btn lg-btn">登录系统</button>
+
+            <!-- 在线演示用：访客不必注册，直接拿这两个账号就能点完整个流程 -->
+            <div class="demo-account">
+                <b>在线演示账号</b>
+                <span>学生：2026131400001 / ScuStudent2026!</span>
+                <span>管理员：2026000000001 / ScuAdmin2026!</span>
+                <button type="button" class="demo-fill" data-demo="student">一键填入学生账号</button>
+            </div>
+
+            <div class="link">
+                忘记密码？<a href="forgot-password.html">找回密码</a>　｜　新同学
+                <a href="login.html?mode=register" data-mode="register">注册账号</a>
+            </div>
+            <div class="link login-mode-back hidden"><a href="login.html" data-mode="login">← 返回登录</a></div>
+
+            <div class="other">
+                系统会根据账号角色自动进入学生界面或管理员后台<br>
+                无需在登录页手动选择身份
+            </div>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div class="foot">
+        <div class="wrap">
+            <div class="f-left">
+                <h5>校园二手集市</h5>
+                <p>校园闲置流转平台 · 13 位学号身份校验 · AI 语义匹配 · 交易全程零佣金。</p>
+            </div>
+            <div class="f-right">
+                关于我们 ｜ 交易规则 ｜ 意见反馈<br>
+                © 2026 校园二手集市 · 学生实训项目
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/id-counter.js"></script>
+    <script src="js/login.js"></script>
+</body>
+
+</html>
+

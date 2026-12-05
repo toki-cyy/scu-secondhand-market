@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页｜校园二手集市</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="top">
+        <div class="wrap">
+            <div class="logo">校园二手<b>集市</b></div>
+            <div class="nav">
+                <a class="now" href="index.html">首页</a>
+                <a href="publish.html">发布闲置</a>
+                <a href="want.html">求购大厅</a>
+                <a href="chat.html">私信消息</a>
+                <a href="admin.html">管理后台</a>
+                <a class="enter" href="login.html">登录 / 注册</a>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <div class="slide on"><img src="images/banner1.jpg" alt="校园图书馆"></div>
+        <div class="slide"><img src="images/banner2.jpg" alt="校园跳蚤市场"></div>
+        <div class="slide"><img src="images/banner3.jpg" alt="学生宿舍"></div>
+        <div class="slide"><img src="images/banner4.jpg" alt="图书馆选书"></div>
+        <div class="mask"></div>
+        <div class="word">
+            <h1>让闲置<br>在校园里继续发光</h1>
+            <p>川大专属 · AI 语义双向匹配 · 同校当面交易 · 平台零佣金</p>
+        </div>
+        <div class="search">
+            <input class="s-input" type="text" placeholder="搜索：教材、耳机、自行车、显示器…">
+            <button class="btn s-go">搜索</button>
+        </div>
+        <div class="arrow left" onclick="prevSlide()">‹</div>
+        <div class="arrow right" onclick="nextSlide()">›</div>
+        <div class="dots">
+            <span class="on" onclick="goSlide(0)"></span>
+            <span onclick="goSlide(1)"></span>
+            <span onclick="goSlide(2)"></span>
+            <span onclick="goSlide(3)"></span>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-box">
+            <div class="stat-item"><b>1,286</b><span>在售闲置</span></div>
+            <div class="stat-item"><b>1</b><span>注册同学</span></div>
+            <div class="stat-item"><b>0</b><span>今日新发布</span></div>
+            <div class="stat-item end"><b>0</b><span>活跃求购</span></div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="cate">
+        <a class="on" href="index.html">全部 1,286</a>
+        <a href="index.html">教材书籍 486</a>
+        <a href="index.html">数码电子 332</a>
+        <a href="index.html">宿舍生活 264</a>
+        <a href="index.html">运动器材 118</a>
+        <a href="index.html">乐器音响 52</a>
+        <a href="index.html">服饰箱包 34</a>
+        <div class="clear"></div>
+    </div>
+
+    <div class="tit">
+        <h2><i></i>AI 语义推荐</h2>
+        <a class="more" href="want.html">按我的求购需求匹配 →</a>
+        <div class="clear"></div>
+    </div>
+
+    <div class="ai-list">
+        <div class="ai-card">
+            <div class="pic"><img src="images/book.jpg" alt="高等数学教材"></div>
+            <div class="info">
+                <h4>高等数学 同济第七版 上下册</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>15</div>
+                    <div class="rate">匹配度 96%</div>
+                </div>
+                <p>正在理解求购与闲置描述…</p>
+            </div>
+        </div>
+        <div class="ai-card">
+            <div class="pic"><img src="images/calculator.jpg" alt="科学计算器"></div>
+            <div class="info">
+                <h4>卡西欧 FX-991CN 科学计算器</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>35</div>
+                    <div class="rate">匹配度 93%</div>
+                </div>
+                <p>正在理解求购与闲置描述…</p>
+            </div>
+        </div>
+        <div class="ai-card">
+            <div class="pic"><img src="images/lamp.jpg" alt="护眼台灯"></div>
+            <div class="info">
+                <h4>得力 LED 护眼台灯 触控三档</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>25</div>
+                    <div class="rate">匹配度 91%</div>
+                </div>
+                <p>正在理解求购与闲置描述…</p>
+            </div>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div class="tit">
+        <h2><i></i>全部二手商品</h2>
+        <a class="more" href="publish.html">我也要卖东西 →</a>
+        <div class="clear"></div>
+    </div>
+
+    <p class="pending-tip" hidden></p>
+
+    <div class="goods-list">
+        <div class="goods">
+            <div class="pic"><img src="images/book.jpg" alt="高等数学教材"></div>
+            <div class="info">
+                <h4>高等数学 同济第七版 上下册</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>15</div>
+                    <div class="old">原价 ¥49</div>
+                    <div class="cond">九成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">陈同学 · 3号宿舍楼</div>
+                    <div class="see">浏览 216 · 想要 18</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/earphone.jpg" alt="蓝牙耳机"></div>
+            <div class="info">
+                <h4>AirPods 4 降噪款 蓝牙耳机</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>199</div>
+                    <div class="old">原价 ¥999</div>
+                    <div class="cond">八成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">周同学 · 东区7栋</div>
+                    <div class="see">浏览 482 · 想要 36</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/lamp.jpg" alt="护眼台灯"></div>
+            <div class="info">
+                <h4>得力 LED 护眼台灯 触控三档</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>25</div>
+                    <div class="old">原价 ¥79</div>
+                    <div class="cond">九成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">刘同学 · 2号宿舍楼</div>
+                    <div class="see">浏览 168 · 想要 12</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/mouse.jpg" alt="无线鼠标"></div>
+            <div class="info">
+                <h4>罗技 M705 无线鼠标 黑色</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>18</div>
+                    <div class="old">原价 ¥179</div>
+                    <div class="cond">七成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">杨同学 · 图书馆自习区</div>
+                    <div class="see">浏览 94 · 想要 6</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/keyboard.jpg" alt="机械键盘"></div>
+            <div class="info">
+                <h4>杜伽 87键 白色机械键盘</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>129</div>
+                    <div class="old">原价 ¥399</div>
+                    <div class="cond">九成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">吴同学 · 西区5栋</div>
+                    <div class="see">浏览 327 · 想要 24</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/bike.jpg" alt="山地自行车"></div>
+            <div class="info">
+                <h4>捷安特 Liv 26寸 山地自行车</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>680</div>
+                    <div class="old">原价 ¥1,680</div>
+                    <div class="cond">八成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">赵同学 · 北门车棚</div>
+                    <div class="see">浏览 906 · 想要 57</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/basketball.jpg" alt="篮球"></div>
+            <div class="info">
+                <h4>斯伯丁 7号 室内外篮球</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>45</div>
+                    <div class="old">原价 ¥129</div>
+                    <div class="cond">八成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">孙同学 · 体育馆</div>
+                    <div class="see">浏览 238 · 想要 19</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/fan.jpg" alt="桌面小风扇"></div>
+            <div class="info">
+                <h4>USB 桌面静音小风扇</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>12</div>
+                    <div class="old">原价 ¥39</div>
+                    <div class="cond">九成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">何同学 · 1号宿舍楼</div>
+                    <div class="see">浏览 152 · 想要 9</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/backpack.jpg" alt="双肩包"></div>
+            <div class="info">
+                <h4>大容量学生双肩包 浅蓝色</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>35</div>
+                    <div class="old">原价 ¥129</div>
+                    <div class="cond">九成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">冯同学 · 东区6栋</div>
+                    <div class="see">浏览 271 · 想要 21</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/guitar.jpg" alt="民谣吉他"></div>
+            <div class="info">
+                <h4>41寸 民谣木吉他 带琴包</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>180</div>
+                    <div class="old">原价 ¥680</div>
+                    <div class="cond">七成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">郑同学 · 音乐社团</div>
+                    <div class="see">浏览 415 · 想要 27</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/monitor.jpg" alt="显示器"></div>
+            <div class="info">
+                <h4>24寸 1080P 液晶显示器</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>320</div>
+                    <div class="old">原价 ¥899</div>
+                    <div class="cond">八成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">谭同学 · 西区3栋</div>
+                    <div class="see">浏览 663 · 想要 41</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/calculator.jpg" alt="科学计算器"></div>
+            <div class="info">
+                <h4>卡西欧 FX-991CN 科学计算器</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>35</div>
+                    <div class="old">原价 ¥168</div>
+                    <div class="cond">九成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">许同学 · 5号宿舍楼</div>
+                    <div class="see">浏览 204 · 想要 15</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/kettle.jpg" alt="电热水壶"></div>
+            <div class="info">
+                <h4>不锈钢 1.5L 电热水壶</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>28</div>
+                    <div class="old">原价 ¥89</div>
+                    <div class="cond">八成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">邓同学 · 2号宿舍楼</div>
+                    <div class="see">浏览 118 · 想要 7</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/suitcase.jpg" alt="行李箱"></div>
+            <div class="info">
+                <h4>20寸 登机行李箱 白色</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>120</div>
+                    <div class="old">原价 ¥399</div>
+                    <div class="cond">九成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">苏同学 · 南门快递点</div>
+                    <div class="see">浏览 342 · 想要 20</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/shoes.jpg" alt="帆布鞋"></div>
+            <div class="info">
+                <h4>白色低帮帆布鞋 39码</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>45</div>
+                    <div class="old">原价 ¥299</div>
+                    <div class="cond">七成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">卢同学 · 西区4栋</div>
+                    <div class="see">浏览 187 · 想要 13</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/speaker.jpg" alt="蓝牙音箱"></div>
+            <div class="info">
+                <h4>便携蓝牙音箱 白色</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>58</div>
+                    <div class="old">原价 ¥199</div>
+                    <div class="cond">九成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">韩同学 · 东区8栋</div>
+                    <div class="see">浏览 246 · 想要 16</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/box.jpg" alt="收纳盒"></div>
+            <div class="info">
+                <h4>桌面抽屉收纳盒 三层</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>15</div>
+                    <div class="old">原价 ¥49</div>
+                    <div class="cond">九成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">蒋同学 · 1号宿舍楼</div>
+                    <div class="see">浏览 132 · 想要 8</div>
+                </div>
+            </div>
+        </div>
+        <div class="goods">
+            <div class="pic"><img src="images/badminton.jpg" alt="羽毛球拍"></div>
+            <div class="info">
+                <h4>羽毛球拍 双拍套装 带拍包</h4>
+                <div class="prow">
+                    <div class="price"><i>¥</i>35</div>
+                    <div class="old">原价 ¥129</div>
+                    <div class="cond">八成新</div>
+                </div>
+                <div class="meta">
+                    <div class="who">罗同学 · 体育馆</div>
+                    <div class="see">浏览 189 · 想要 14</div>
+                </div>
+            </div>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div class="tit">
+        <h2><i></i>成交快报</h2>
+        <a class="more" href="login.html">查看全部成交记录 →</a>
+        <div class="clear"></div>
+    </div>
+
+    <div class="panel">
+        <table class="table">
+            <tr>
+                <th>商品</th>
+                <th>分类</th>
+                <th>成交价</th>
+                <th>原价</th>
+                <th>成交时间</th>
+                <th>交易地点</th>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/book.jpg" alt="教材"></td>
+                <td>教材书籍</td>
+                <td>¥15</td>
+                <td>¥49</td>
+                <td>11-25 12:40</td>
+                <td>3号宿舍楼下</td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/earphone.jpg" alt="耳机"></td>
+                <td>数码电子</td>
+                <td>¥185</td>
+                <td>¥999</td>
+                <td>11-25 11:20</td>
+                <td>东区7栋</td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/keyboard.jpg" alt="键盘"></td>
+                <td>数码电子</td>
+                <td>¥120</td>
+                <td>¥399</td>
+                <td>11-25 10:05</td>
+                <td>西区5栋</td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/bike.jpg" alt="自行车"></td>
+                <td>运动器材</td>
+                <td>¥650</td>
+                <td>¥1,680</td>
+                <td>11-24 18:30</td>
+                <td>北门车棚</td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/monitor.jpg" alt="显示器"></td>
+                <td>数码电子</td>
+                <td>¥305</td>
+                <td>¥899</td>
+                <td>11-24 16:10</td>
+                <td>西区3栋</td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/guitar.jpg" alt="吉他"></td>
+                <td>乐器音响</td>
+                <td>¥160</td>
+                <td>¥680</td>
+                <td>11-23 20:00</td>
+                <td>音乐社团活动室</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="foot">
+        <div class="wrap">
+            <div class="f-left">
+                <h5>校园二手集市</h5>
+                <p>校园闲置流转平台：发布 → 审核 → AI 语义匹配 → 当面交易，全程零佣金。<br>
+                    交易请在校内公共区域当面验货，遇到违规商品可向管理员举报。</p>
+            </div>
+            <div class="f-right">
+                关于我们 ｜ 交易规则 ｜ 意见反馈<br>
+                © 2026 校园二手集市 · 学生实训项目
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <script>
+        var idx = 0;
+        var slides = document.querySelectorAll('.banner .slide');
+        var dotList = document.querySelectorAll('.dots span');
+        function goSlide(n) {
+            idx = (n + slides.length) % slides.length;
+            for (var i = 0; i < slides.length; i++) {
+                slides[i].className = 'slide';
+                dotList[i].className = '';
+            }
+            slides[idx].className = 'slide on';
+            dotList[idx].className = 'on';
+        }
+        function nextSlide() {
+            goSlide(idx + 1);
+        }
+        function prevSlide() {
+            goSlide(idx - 1);
+        }
+        setInterval(function () {
+            goSlide(idx + 1);
+        }, 5000);
+    </script>
+    <script src="js/data.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+# Render 部署蓝图（免费层版）
+#
+# 免费层（plan: free）没有持久化磁盘，数据库放在容器内的 /app/data：
+#   - 首次启动会用 backend/seed.json 自动建库（24 件在售 + 4 件待审核 + 11 条求购）
+#   - 重新部署 / 实例重启后回到这份种子，访客自己发的测试数据会清空
+#   - 对"简历上的在线 demo"来说这是好事：链接永远是一份干净、好看的演示数据
+#
+# 想改成"数据不丢"的正式版：plan 改成 starter（约 $7/月），并加回文件末尾注释掉的 disk 段。
+services:
+  - type: web
+    name: scu-secondhand-market
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /app/data
+      - key: ADMIN_STUDENT_ID
+        value: "2026000000001"
+      - key: ADMIN_NAME
+        value: 平台管理员
+      - key: ADMIN_EMAIL
+        value: 2026000000001@stu.scu.edu.cn
+      - key: ADMIN_PHONE
+        value: "13800000000"
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_STUDENT_ENABLED
+        value: "true"
+      - key: DEMO_STUDENT_ID
+        value: "2026131400001"
+      - key: DEMO_STUDENT_NAME
+        value: 演示同学
+      - key: DEMO_STUDENT_EMAIL
+        value: 2026131400001@stu.scu.edu.cn
+      - key: DEMO_STUDENT_PHONE
+        value: "13800000001"
+      - key: DEMO_STUDENT_PASSWORD
+        sync: false
+      # 10 个演示账号（林晓、周然……）必须开启：种子里的商品都挂在他们名下，
+      # 关掉的话访客点「私信卖家」就没有对象可聊，demo 直接失效。
+      - key: DEMO_USERS_ENABLED
+        value: "true"
+      - key: DEMO_USERS_PASSWORD
+        value: ScuDemo2026!
+      - key: PASSWORD_RESET_MODE
+        value: console
+      - key: ALLOW_DEV_RESET_CODE
+        value: "true"
+      - key: RESET_SECRET
+        generateValue: true
+    # 免费层不支持持久盘；升级到 starter 后再启用：
+    # disk:
+    #   name: ershou3-data
+    #   mountPath: /app/data
+    #   sizeGB: 1

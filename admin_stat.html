@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>平台数据统计｜校园二手集市 管理后台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="top">
+        <div class="wrap">
+            <div class="logo">管理<b>后台</b></div>
+            <div class="nav">
+                <a href="index.html">返回首页</a>
+                <a href="admin.html">待审核商品</a>
+                <a href="admin_tag.html">AI标签库维护</a>
+                <a class="now" href="admin_stat.html">平台数据统计</a>
+                <a href="admin_users.html">用户数据</a>
+                <a href="data-viewer.html">后端数据总览</a>
+                <a href="login.html">退出登录</a>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <b class="s1">0<i>件</i></b>
+            <span>在售商品总量</span>
+            <em class="up">实时统计</em>
+        </div>
+        <div class="card">
+            <b class="s2">0<i>件</i></b>
+            <span>待审核商品</span>
+            <em class="down">审核队列</em>
+        </div>
+        <div class="card">
+            <b class="s3">0<i>条</i></b>
+            <span>求购需求</span>
+            <em class="up">双向匹配中</em>
+        </div>
+        <div class="card">
+            <b class="s4">0<i>个</i></b>
+            <span>标签库标签</span>
+            <em class="up">参与匹配</em>
+        </div>
+        <div class="card">
+            <b class="s5">0<i>人</i></b>
+            <span>平台注册用户</span>
+            <em class="up">后端统一账号</em>
+        </div>
+        <div class="card">
+            <b class="s6">0<i>件</i></b>
+            <span>今日新发布</span>
+            <em class="up">SQLite 实时统计</em>
+        </div>
+    </div>
+
+    <div class="tit">
+        <h2><i></i>近 7 日成交趋势</h2>
+        <a class="more" href="admin_stat.html">本周合计 68 单</a>
+        <div class="clear"></div>
+    </div>
+
+    <div class="panel">
+        <div class="chart">
+            <div class="col">
+                <b>13</b>
+                <div class="bar"><i style="height:104px"></i></div>
+                <span>11-19 周三</span>
+            </div>
+            <div class="col">
+                <b>16</b>
+                <div class="bar"><i style="height:122px"></i></div>
+                <span>11-20 周四</span>
+            </div>
+            <div class="col">
+                <b>9</b>
+                <div class="bar"><i style="height:94px"></i></div>
+                <span>11-21 周五</span>
+            </div>
+            <div class="col">
+                <b>19</b>
+                <div class="bar"><i style="height:146px"></i></div>
+                <span>11-22 周六</span>
+            </div>
+            <div class="col">
+                <b>17</b>
+                <div class="bar"><i style="height:132px"></i></div>
+                <span>11-23 周日</span>
+            </div>
+            <div class="col">
+                <b>14</b>
+                <div class="bar"><i style="height:116px"></i></div>
+                <span>11-24 周一</span>
+            </div>
+            <div class="col">
+                <b>15</b>
+                <div class="bar"><i style="height:136px"></i></div>
+                <span>11-25 周二</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tit">
+        <h2><i></i>分类与时段占比</h2>
+        <a class="more" href="admin_tag.html">查看标签库</a>
+        <div class="clear"></div>
+    </div>
+
+    <div class="panel">
+        <div class="rank">
+            <h4>在售商品分类占比</h4>
+            <div class="rank-lines"></div>
+        </div>
+        <div class="rank">
+            <h4>下单时段分布</h4>
+            <div class="line">
+                <span class="name">08-10 点</span>
+                <div class="bar"><i style="width:22%"></i></div>
+                <span class="num">9%</span>
+            </div>
+            <div class="line">
+                <span class="name">12-14 点</span>
+                <div class="bar"><i style="width:58%"></i></div>
+                <span class="num">21%</span>
+            </div>
+            <div class="line">
+                <span class="name">16-18 点</span>
+                <div class="bar"><i style="width:72%"></i></div>
+                <span class="num">26%</span>
+            </div>
+            <div class="line">
+                <span class="name">19-21 点</span>
+                <div class="bar"><i style="width:88%"></i></div>
+                <span class="num">31%</span>
+            </div>
+            <div class="line">
+                <span class="name">21-23 点</span>
+                <div class="bar"><i style="width:40%"></i></div>
+                <span class="num">13%</span>
+            </div>
+            <div class="line">
+                <span class="name">其他时段</span>
+                <div class="bar"><i style="width:12%"></i></div>
+                <span class="num">0%</span>
+            </div>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div class="tit">
+        <h2><i></i>本周热门排行</h2>
+        <a class="more" href="admin.html">查看审核队列</a>
+        <div class="clear"></div>
+    </div>
+
+    <div class="panel">
+        <table class="table stat-table">
+            <tr>
+                <th>排名</th>
+                <th>商品</th>
+                <th>分类</th>
+                <th>售价</th>
+                <th>发布时间</th>
+                <th>交易地点</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>24寸 1080P 液晶显示器</td>
+                <td>数码电子</td>
+                <td>¥320</td>
+                <td>11-22 20:14</td>
+                <td>东区宿舍楼</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>捷安特 26寸 山地自行车</td>
+                <td>运动器材</td>
+                <td>¥600</td>
+                <td>11-23 17:32</td>
+                <td>北门车棚</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>白色机械键盘 87 键</td>
+                <td>数码电子</td>
+                <td>¥128</td>
+                <td>11-22 19:08</td>
+                <td>图书馆门口</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>41寸 民谣木吉他 带琴包</td>
+                <td>乐器音响</td>
+                <td>¥180</td>
+                <td>11-21 16:45</td>
+                <td>西区宿舍楼</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>AirPods 4 送充电盒</td>
+                <td>数码电子</td>
+                <td>¥199</td>
+                <td>11-24 21:20</td>
+                <td>体育馆</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>20寸 登机行李箱 白色</td>
+                <td>服饰箱包</td>
+                <td>¥120</td>
+                <td>11-25 12:36</td>
+                <td>南门快递点</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>得力 LED 护眼台灯</td>
+                <td>宿舍生活</td>
+                <td>¥32</td>
+                <td>11-20 19:02</td>
+                <td>东区宿舍楼</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>便携蓝牙音箱 白色</td>
+                <td>乐器音响</td>
+                <td>¥58</td>
+                <td>11-19 20:40</td>
+                <td>西区宿舍楼</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>高等数学 同济第七版 上下册</td>
+                <td>教材书籍</td>
+                <td>¥20</td>
+                <td>11-25 09:12</td>
+                <td>3号宿舍楼</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>不锈钢 1.5L 电热水壶</td>
+                <td>宿舍生活</td>
+                <td>¥28</td>
+                <td>11-24 11:20</td>
+                <td>南门快递点</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="foot">
+        <div class="wrap">
+            <div class="f-left">
+                <h5>校园二手集市 · 管理后台</h5>
+                <p>数据口径：成交数据按商品状态改为“已成交”的时间统计，隐藏商品不计入在售总量。</p>
+            </div>
+            <div class="f-right">
+                导出周报 ｜ 数据说明<br>
+                © 2026 校园二手集市 · 学生实训项目
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/admin_stat.js"></script>
+</body>
+
+</html>
+

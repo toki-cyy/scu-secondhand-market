@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品审核｜校园二手集市 管理后台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="top">
+        <div class="wrap">
+            <div class="logo">管理<b>后台</b></div>
+            <div class="nav">
+                <a href="index.html">返回首页</a>
+                <a class="now" href="admin.html">待审核商品</a>
+                <a href="admin_tag.html">AI标签库维护</a>
+                <a href="admin_stat.html">平台数据统计</a>
+                <a href="admin_users.html">用户数据</a>
+                <a href="data-viewer.html">后端数据总览</a>
+                <a href="login.html">退出登录</a>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="ph">
+            <h2>待审核二手商品</h2>
+            <span>审核队列由后端实时统计 · 通过后进入语义匹配池</span>
+            <div class="clear"></div>
+        </div>
+
+        <div class="tools">
+            <input class="a-key" type="text" placeholder="按商品名 / 标签 / 同学姓名查询">
+            <button class="btn small a-search">查询</button>
+            <span class="a-tip">待审核 <b class="a-count">10</b> 件</span>
+            <div class="clear"></div>
+        </div>
+        <table class="table check-table">
+            <tr>
+                <th>预览</th>
+                <th>商品</th>
+                <th>提交同学</th>
+                <th>分类</th>
+                <th>标签</th>
+                <th>提交时间</th>
+                <th>操作</th>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/book.jpg" alt="高等数学教材"></td>
+                <td>
+                    <span class="name">高等数学 同济第七版 上下册</span>
+                    <span class="sub">九成新 · 售价 ¥15</span>
+                </td>
+                <td>
+                    <span class="name">陈默</span>
+                    <span class="sub">202401001</span>
+                </td>
+                <td>教材书籍</td>
+                <td><span class="tags">教材</span><span class="tags">数学</span></td>
+                <td>11-25 09:12</td>
+                <td>
+                    <button class="btn mini go" onclick="alert('已通过审核，已推送给 12 位匹配的求购同学')">通过</button>
+                    <button class="btn mini danger" onclick="alert('已驳回，并通知发布同学补充描述')">驳回</button>
+                </td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/mouse.jpg" alt="无线鼠标"></td>
+                <td>
+                    <span class="name">罗技 M705 无线鼠标 黑色</span>
+                    <span class="sub">七成新 · 售价 ¥18</span>
+                </td>
+                <td>
+                    <span class="name">杨帆</span>
+                    <span class="sub">202401002</span>
+                </td>
+                <td>数码电子</td>
+                <td><span class="tags">数码</span><span class="tags">鼠标</span></td>
+                <td>11-25 10:05</td>
+                <td>
+                    <button class="btn mini go" onclick="alert('已通过审核')">通过</button>
+                    <button class="btn mini danger" onclick="alert('已驳回')">驳回</button>
+                </td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/shoes.jpg" alt="帆布鞋"></td>
+                <td>
+                    <span class="name">白色低帮帆布鞋 39码</span>
+                    <span class="sub">七成新 · 售价 ¥45</span>
+                </td>
+                <td>
+                    <span class="name">卢小雨</span>
+                    <span class="sub">202402117</span>
+                </td>
+                <td>服饰箱包</td>
+                <td><span class="tags">鞋</span><span class="tags">箱包</span></td>
+                <td>11-25 10:48</td>
+                <td>
+                    <button class="btn mini go" onclick="alert('已通过审核')">通过</button>
+                    <button class="btn mini danger" onclick="alert('已驳回')">驳回</button>
+                </td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/kettle.jpg" alt="电热水壶"></td>
+                <td>
+                    <span class="name">不锈钢 1.5L 电热水壶</span>
+                    <span class="sub">八成新 · 售价 ¥28</span>
+                </td>
+                <td>
+                    <span class="name">邓佳</span>
+                    <span class="sub">202401330</span>
+                </td>
+                <td>宿舍生活</td>
+                <td><span class="tags">水壶</span><span class="tags">宿舍</span></td>
+                <td>11-25 11:20</td>
+                <td>
+                    <button class="btn mini go" onclick="alert('已通过审核')">通过</button>
+                    <button class="btn mini danger" onclick="alert('已驳回：宿舍大功率电器需注明功率')">驳回</button>
+                </td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/suitcase.jpg" alt="行李箱"></td>
+                <td>
+                    <span class="name">20寸 登机行李箱 白色</span>
+                    <span class="sub">九成新 · 售价 ¥120</span>
+                </td>
+                <td>
+                    <span class="name">苏晚</span>
+                    <span class="sub">202400882</span>
+                </td>
+                <td>服饰箱包</td>
+                <td><span class="tags">箱包</span><span class="tags">出行</span></td>
+                <td>11-25 12:36</td>
+                <td>
+                    <button class="btn mini go" onclick="alert('已通过审核')">通过</button>
+                    <button class="btn mini danger" onclick="alert('已驳回')">驳回</button>
+                </td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/guitar.jpg" alt="民谣吉他"></td>
+                <td>
+                    <span class="name">41寸 民谣木吉他 带琴包</span>
+                    <span class="sub">七成新 · 售价 ¥180</span>
+                </td>
+                <td>
+                    <span class="name">郑野</span>
+                    <span class="sub">202402006</span>
+                </td>
+                <td>乐器音响</td>
+                <td><span class="tags">吉他</span><span class="tags">乐器</span></td>
+                <td>11-25 13:02</td>
+                <td>
+                    <button class="btn mini go" onclick="alert('已通过审核')">通过</button>
+                    <button class="btn mini danger" onclick="alert('已驳回')">驳回</button>
+                </td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/fan.jpg" alt="桌面风扇"></td>
+                <td>
+                    <span class="name">USB 桌面静音小风扇</span>
+                    <span class="sub">九成新 · 售价 ¥12</span>
+                </td>
+                <td>
+                    <span class="name">何一</span>
+                    <span class="sub">202401774</span>
+                </td>
+                <td>宿舍生活</td>
+                <td><span class="tags">风扇</span><span class="tags">宿舍</span></td>
+                <td>11-25 14:15</td>
+                <td>
+                    <button class="btn mini go" onclick="alert('已通过审核')">通过</button>
+                    <button class="btn mini danger" onclick="alert('已驳回')">驳回</button>
+                </td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/monitor.jpg" alt="显示器"></td>
+                <td>
+                    <span class="name">24寸 1080P 液晶显示器</span>
+                    <span class="sub">八成新 · 售价 ¥320</span>
+                </td>
+                <td>
+                    <span class="name">谭川</span>
+                    <span class="sub">202403051</span>
+                </td>
+                <td>数码电子</td>
+                <td><span class="tags">显示器</span><span class="tags">数码</span></td>
+                <td>11-25 15:04</td>
+                <td>
+                    <button class="btn mini go" onclick="alert('已通过审核')">通过</button>
+                    <button class="btn mini danger" onclick="alert('已驳回')">驳回</button>
+                </td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/speaker.jpg" alt="蓝牙音箱"></td>
+                <td>
+                    <span class="name">便携蓝牙音箱 白色</span>
+                    <span class="sub">九成新 · 售价 ¥58</span>
+                </td>
+                <td>
+                    <span class="name">韩雪</span>
+                    <span class="sub">202401558</span>
+                </td>
+                <td>乐器音响</td>
+                <td><span class="tags">音箱</span><span class="tags">数码</span></td>
+                <td>11-25 15:42</td>
+                <td>
+                    <button class="btn mini go" onclick="alert('已通过审核')">通过</button>
+                    <button class="btn mini danger" onclick="alert('已驳回')">驳回</button>
+                </td>
+            </tr>
+            <tr>
+                <td><img class="thumb" src="images/box.jpg" alt="收纳盒"></td>
+                <td>
+                    <span class="name">桌面抽屉收纳盒 三层</span>
+                    <span class="sub">九成新 · 售价 ¥15</span>
+                </td>
+                <td>
+                    <span class="name">蒋文</span>
+                    <span class="sub">202401909</span>
+                </td>
+                <td>宿舍生活</td>
+                <td><span class="tags">收纳</span><span class="tags">宿舍</span></td>
+                <td>11-25 16:08</td>
+                <td>
+                    <button class="btn mini go" onclick="alert('已通过审核')">通过</button>
+                    <button class="btn mini danger" onclick="alert('已驳回')">驳回</button>
+                </td>
+            </tr>
+        </table>
+
+        <div class="notice">
+            审核规则：① 图片与描述需一致，禁止使用他人实拍图；② 数码类需注明功能是否正常；③ 电器类需注明功率，宿舍禁用大功率；④ 教材类需注明版本与是否带笔记。
+        </div>
+    </div>
+
+    <div class="foot">
+        <div class="wrap">
+            <div class="f-left">
+                <h5>校园二手集市 · 管理后台</h5>
+                <p>审核通过的商品将自动进入在售和语义匹配池，并向匹配的求购同学推送站内私信。</p>
+            </div>
+            <div class="f-right">
+                后台操作日志 ｜ 违规举报处理<br>
+                © 2026 校园二手集市 · 学生实训项目
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
+
+

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品详情｜校园二手集市</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="top">
+        <div class="wrap">
+            <div class="logo">校园二手<b>集市</b></div>
+            <div class="nav">
+                <a href="index.html">首页</a>
+                <a href="publish.html">发布闲置</a>
+                <a href="want.html">求购大厅</a>
+                <a href="chat.html">私信消息</a>
+                <a href="admin.html">管理后台</a>
+                <a class="enter" href="login.html">登录 / 注册</a>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="crumb wrap">
+        <a href="index.html">首页</a>
+        <span>/</span>
+        <a class="c-cate" href="index.html">全部二手商品</a>
+        <span>/</span>
+        <em class="c-name">商品详情</em>
+    </div>
+
+    <!-- 商品详情：数据由 js/goods.js 通过 GET /api/goods/:id 渲染 -->
+    <div class="gdetail wrap">
+        <div class="gd-left">
+            <div class="gd-pic"><img class="c-img" src="" alt=""></div>
+            <p class="gd-tip">交易请在校内公共区域当面验货，先看货再付款。</p>
+        </div>
+        <div class="gd-right">
+            <h2 class="c-name">加载中…</h2>
+            <div class="gd-tags"></div>
+            <div class="gd-price">
+                <div class="price"><i>¥</i><b class="c-price">0</b></div>
+                <div class="old c-old"></div>
+                <div class="cond c-cond"></div>
+            </div>
+            <ul class="gd-spec">
+                <li><span>分类</span><b class="c-cate-text">—</b></li>
+                <li><span>校区</span><b class="c-campus">—</b></li>
+                <li><span>交易地点</span><b class="c-dorm">—</b></li>
+                <li><span>可交易至</span><b class="c-due">—</b></li>
+                <li><span>浏览 / 想要</span><b class="c-view">—</b></li>
+            </ul>
+            <p class="gd-desc c-desc"></p>
+            <div class="c-audio"></div>
+            <div class="gd-msg" hidden></div>
+            <div class="gd-actions">
+                <button class="btn gd-talk" type="button" data-act="talk">私信卖家</button>
+                <a class="btn gd-back" href="index.html">继续逛逛</a>
+                <span class="gd-hint">同校当面交易 · 平台零佣金</span>
+            </div>
+            <div class="gd-seller">
+                <div class="gd-avatar c-avatar">同</div>
+                <div class="gd-who">
+                    <b class="c-seller">—</b>
+                    <span class="c-seller-meta"></span>
+                </div>
+                <div class="clear"></div>
+            </div>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <!-- 同卖家其他在售件：给买家多一个成交入口 -->
+    <div class="gd-others wrap" hidden>
+        <div class="tit">
+            <h3>TA 的其他闲置</h3>
+            <a href="index.html">看全部 ›</a>
+            <div class="clear"></div>
+        </div>
+        <div class="gd-other-list"></div>
+        <div class="clear"></div>
+    </div>
+
+    <div class="foot">
+        <div class="wrap">
+            <div class="f-left">
+                <h5>校园二手集市</h5>
+                <p>校园闲置流转平台：发布 → 审核 → AI 语义匹配 → 当面交易，全程零佣金。<br>
+                    交易请在校内公共区域当面验货，遇到违规商品可向管理员举报。</p>
+            </div>
+            <div class="f-right">
+                关于我们 ｜ 交易规则 ｜ 意见反馈<br>
+                © 2026 校园二手集市 · 学生实训项目
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/goods.js"></script>
+</body>
+
+</html>

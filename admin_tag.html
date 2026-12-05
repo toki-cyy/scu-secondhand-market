@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI标签库维护｜校园二手集市 管理后台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="top">
+        <div class="wrap">
+            <div class="logo">管理<b>后台</b></div>
+            <div class="nav">
+                <a href="index.html">返回首页</a>
+                <a href="admin.html">待审核商品</a>
+                <a class="now" href="admin_tag.html">AI标签库维护</a>
+                <a href="admin_stat.html">平台数据统计</a>
+                <a href="admin_users.html">用户数据</a>
+                <a href="data-viewer.html">后端数据总览</a>
+                <a href="login.html">退出登录</a>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="ph">
+            <h2>AI 标签库维护</h2>
+            <span>标签作为语义匹配辅助特征 · 覆盖 6 个分类</span>
+            <div class="clear"></div>
+        </div>
+
+        <div class="field gap">
+            <label>新增标签</label>
+            <input class="t-name" type="text" placeholder="输入标签名称，例：绘图板">
+        </div>
+        <div class="field">
+            <label>所属分类</label>
+            <select class="t-cate">
+                <option>教材书籍</option>
+                <option>数码电子</option>
+                <option>宿舍生活</option>
+                <option>运动器材</option>
+                <option>乐器音响</option>
+                <option>服饰箱包</option>
+            </select>
+        </div>
+        <div class="clear"></div>
+
+        <div class="field gap">
+            <label>匹配权重（1～100）</label>
+            <input class="t-weight" type="number" placeholder="默认 70，权重越高越优先匹配">
+        </div>
+        <div class="field">
+            <label>&nbsp;</label>
+            <button class="btn t-add">添加标签</button>
+        </div>
+        <div class="clear"></div>
+
+        <div class="tools">
+            <input class="t-key" type="text" placeholder="按标签名 / 分类查询">
+            <button class="btn small t-search">查询</button>
+            <span class="a-tip">标签总数 <b class="t-count">20</b> 个</span>
+            <div class="clear"></div>
+        </div>
+        <table class="table tag-table">
+            <tr>
+                <th>标签</th>
+                <th>所属分类</th>
+                <th>匹配权重</th>
+                <th>使用次数</th>
+                <th>近7日匹配</th>
+                <th>状态</th>
+                <th>操作</th>
+            </tr>
+            <tr>
+                <td>教材</td>
+                <td>教材书籍</td>
+                <td><span class="wbar"><i style="width:90%"></i></span>90</td>
+                <td>1,286</td>
+                <td>182</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>数学</td>
+                <td>教材书籍</td>
+                <td><span class="wbar"><i style="width:85%"></i></span>85</td>
+                <td>742</td>
+                <td>96</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>计算机</td>
+                <td>教材书籍</td>
+                <td><span class="wbar"><i style="width:85%"></i></span>85</td>
+                <td>631</td>
+                <td>88</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>英语</td>
+                <td>教材书籍</td>
+                <td><span class="wbar"><i style="width:80%"></i></span>80</td>
+                <td>512</td>
+                <td>74</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>考研</td>
+                <td>教材书籍</td>
+                <td><span class="wbar"><i style="width:80%"></i></span>80</td>
+                <td>468</td>
+                <td>61</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>数码</td>
+                <td>数码电子</td>
+                <td><span class="wbar"><i style="width:90%"></i></span>90</td>
+                <td>1,130</td>
+                <td>167</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>耳机</td>
+                <td>数码电子</td>
+                <td><span class="wbar"><i style="width:85%"></i></span>85</td>
+                <td>486</td>
+                <td>72</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>键盘</td>
+                <td>数码电子</td>
+                <td><span class="wbar"><i style="width:80%"></i></span>80</td>
+                <td>322</td>
+                <td>44</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>鼠标</td>
+                <td>数码电子</td>
+                <td><span class="wbar"><i style="width:75%"></i></span>75</td>
+                <td>274</td>
+                <td>35</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>显示器</td>
+                <td>数码电子</td>
+                <td><span class="wbar"><i style="width:80%"></i></span>80</td>
+                <td>358</td>
+                <td>52</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>宿舍</td>
+                <td>宿舍生活</td>
+                <td><span class="wbar"><i style="width:85%"></i></span>85</td>
+                <td>704</td>
+                <td>103</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>台灯</td>
+                <td>宿舍生活</td>
+                <td><span class="wbar"><i style="width:75%"></i></span>75</td>
+                <td>263</td>
+                <td>38</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>水壶</td>
+                <td>宿舍生活</td>
+                <td><span class="wbar"><i style="width:70%"></i></span>70</td>
+                <td>188</td>
+                <td>24</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>收纳</td>
+                <td>宿舍生活</td>
+                <td><span class="wbar"><i style="width:70%"></i></span>70</td>
+                <td>214</td>
+                <td>29</td>
+                <td class="state-off">已停用</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>运动</td>
+                <td>运动器材</td>
+                <td><span class="wbar"><i style="width:80%"></i></span>80</td>
+                <td>512</td>
+                <td>67</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>自行车</td>
+                <td>运动器材</td>
+                <td><span class="wbar"><i style="width:85%"></i></span>85</td>
+                <td>396</td>
+                <td>58</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>篮球</td>
+                <td>运动器材</td>
+                <td><span class="wbar"><i style="width:75%"></i></span>75</td>
+                <td>247</td>
+                <td>31</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>吉他</td>
+                <td>乐器音响</td>
+                <td><span class="wbar"><i style="width:80%"></i></span>80</td>
+                <td>285</td>
+                <td>37</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>箱包</td>
+                <td>服饰箱包</td>
+                <td><span class="wbar"><i style="width:75%"></i></span>75</td>
+                <td>331</td>
+                <td>46</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+            <tr>
+                <td>鞋</td>
+                <td>服饰箱包</td>
+                <td><span class="wbar"><i style="width:70%"></i></span>70</td>
+                <td>218</td>
+                <td>26</td>
+                <td class="state-on">启用中</td>
+                <td><button class="btn mini">编辑</button><button class="btn mini danger">删除</button></td>
+            </tr>
+        </table>
+
+        <div class="notice">
+            <b>匹配规则：</b>后端优先调用 HTTPS 文本嵌入 API 理解物品描述语义，再结合分类一致与预算契合计算匹配分；标签权重保留为辅助排序特征。停用标签不参与辅助匹配，历史数据仍保留。
+        </div>
+    </div>
+
+    <div class="foot">
+        <div class="wrap">
+            <div class="f-left">
+                <h5>校园二手集市 · 管理后台</h5>
+                <p>标签库共被引用 6,254 次，标签覆盖率 92%，建议每周清理一次低权重标签。</p>
+            </div>
+            <div class="f-right">
+                后台操作日志 ｜ 违规举报处理<br>
+                © 2026 校园二手集市 · 学生实训项目
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/admin_tag.js"></script>
+</body>
+
+</html>
+
