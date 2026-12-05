@@ -1,10 +1,12 @@
 # 四川大学校园二手集市
 
-> **在线演示**：https://scu-secondhand-market.onrender.com
-> （Render 免费实例，15 分钟无人访问会休眠，首次打开可能等 20～60 秒；仓库内 `.github/workflows/keepalive.yml` 会定时唤醒）
+> **在线演示（点开就能用）**：https://toki-cyy.github.io/scu-market-demo/
+> 这是纯前端演示版，接口逻辑跑在浏览器里、数据存 localStorage，不需要服务器；第一次打开会自动灌入 24 件演示商品。
 >
 > 演示账号：学生 `2026131400001` / `ScuStudent2026!`　管理员 `2026000000001` / `ScuAdmin2026!`
 > 登录页有「一键填入学生账号」按钮，不用手敲 13 位学号。
+>
+> 本仓库是带真实后端的完整版：Node.js 原生 http + SQLite 持久化，可本地 `一键启动.bat` 运行，也可用 Docker 部署。
 
 项目包含原有静态页面和新增的 Node.js 后端。用户、闲置商品、求购信息、标签、会话与消息统一持久化到 SQLite 数据库，关闭浏览器后不会丢失。
 
@@ -29,7 +31,7 @@
 ## 启动
 
 ```powershell
-cd C:\Users\15581\Desktop\ershou3
+cd <项目所在目录>\ershou3
 .\一键启动.bat
 ```
 
